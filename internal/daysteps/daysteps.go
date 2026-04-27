@@ -23,15 +23,23 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return errors.New("invalid data format")
 	}
 
-	ds.Steps, err = strconv.Atoi(slice[0])
+	steps, err := strconv.Atoi(slice[0])
 	if err != nil {
 		return fmt.Errorf("invalid steps format: %w", err)
 	}
+	if steps <= 0 {
+		return errors.New("invalid steps value")
+	}
+	ds.Steps = steps
 
-	ds.Duration, err = time.ParseDuration(slice[1])
+	duration, err := time.ParseDuration(slice[1])
 	if err != nil {
 		return fmt.Errorf("invalid duration format: %w", err)
 	}
+	if duration <= 0 {
+		return errors.New("invalid duration value")		
+	}
+	ds.Duration = duration 
 
 	return nil
 }
